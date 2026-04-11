@@ -12,17 +12,29 @@ class NumberGuess:
         #menu options
         print(f"Hello! What whould you like to do today \nType option you want to do \n     -Play-\n     -Settings-\n     -Records-\n     -Help-")
         #take user input
+
         self.input = input()
         
         #if option correlates with play start game
         if self.input.lower() in play_list :
             self.main_game()
 
-    def main_game(self):
+    def main_game(self, attempts_allowed):
+        exit_lst = ["stop, exit, quit"]
+        attempt_no = 0
         #so far just sets the number to the random one given on the var
         #might be being silly rn with code not sure how random seed will work when reassigning max and min hopefully wont generate same num
         number = self.number
-        print("\nthis will be start of game")
+        print("\n NOTE: type stop, quit, or exit to end game early and go back to menu")
+        print("\n- - - - - - - - - - -Game Start- - - - - - - - - - -\n")
+        while self.input.lower() not in exit_lst or attempt_no> attempts_allowed or self.input == self.number:
+            attempt_no += 1
+            self.input = input(f"what is your {attempt_no} guess?\n    ")
+            while type(self.input.lower()) != int or self.input.lower() not in exit_lst:
+                self.input = input("please input a whole number: ")
+            
+
+
         pass
 
         
