@@ -13,11 +13,11 @@ class NumberGuess:
         
         
 
-    
 
 
 def Game():
     game = NumberGuess
    
 if __name__ == "__main__":
+    print("hello world")
     Game()
