@@ -8,13 +8,6 @@ class NumberGuess:
     
         print(f"Hello! What whould you like to do today \n Type option you want to do \nPlay\nSettings\nRecords\nHelp\n")
     
-    
-
-        
-        
-
-
-
 def Game():
     game = NumberGuess
    
