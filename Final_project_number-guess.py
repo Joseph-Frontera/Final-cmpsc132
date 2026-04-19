@@ -86,9 +86,9 @@ class NumberGuess:
         
         #return based on exit ^
         elif guess != number:
-            game.append("Lost")
+            game.append(f"Lost answer {number}")
             self.record.append(game)
-            return print("You ran out of attempts better luck next time :( \n"),self.open_menu()
+            return print(f"You ran out of attempts the correct answer was {number} better luck next time :( \n"),self.open_menu()
         #return based on loss ^
         else:
             game.append(f"{guess} correct")
