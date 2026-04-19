@@ -36,8 +36,6 @@ class NumberGuess:
         else:
             return print("Type a valid command, if you need a list of commands type help"), self.open_menu()
 
-            
-
 
     def main_game(self, attempts_allowed, min,max):
         #setting number up
@@ -73,6 +71,8 @@ class NumberGuess:
                         elif guess > number :
                             game.append(f"{guess} too high")
                             print(f"Too high, guess again! \n attempts {attempt_no}")
+                    else:
+                        print(f"Please put a number between {min} and {max}")
                 except ValueError:
                     #if not integer ^
                     print(f"Please put a number between {min} and {max}")
@@ -165,7 +165,7 @@ class NumberGuess:
             imposible_lst = ["impossible","5","max"]
             #options for selecting difficulty
 
-            print("Difficulty choices \n   1.Easy-(1-10) 5 attempts \n   2.Medium-(1-100) 10 attempts \n   3.Hard(1-1000) 20  attempts \n   4.Very Hard(1-2000) 20 attempts \n   5.Impossible(1-5000) 20 attempts")
+            print("Difficulty choices \n   1.Easy-(1-10) 5 attempts \n   2.Medium-(1-100) 10 attempts \n   3.Hard(1-1000) 20 attempts \n   4.Very Hard(1-2000) 20 attempts \n   5.Impossible(1-5000) 20 attempts")
             choice = input()
             if choice.lower() in easy_lst:
                 self.attempt_num =5
