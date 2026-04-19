@@ -3,17 +3,19 @@ class NumberGuess:
     def __init__(self,min,max, attempt_num):
         self.min = min
         self.max = max
-        self.number = random.randint(self.min,self.max)
+        self.number = 0
         self.attempt_num = attempt_num
         self.input = None
+        self.record = []
     def open_menu(self):
         #creating list to make it slightly more compact for the options to start, expandable toopla
         play_lst = ["play","start","go","begin"]
-        option_lst = ["setting","settings"]
-        
+        option_lst = ["setting","settings","option","options"]
+        records_lst = ["record", "records", "history"]
+        help_lst = ["helper","help","helpy","helps"]
 
         #menu options
-        print(f"Hello! What whould you like to do today \nType option you want to do \n     -Play-\n     -Settings-\n     -Records-\n     -Help-")
+        print(f"Hello! What whould you like to do today \nType option you want to do \n     -Play-\n     -Settings-\n     -Records-\n     -Help-\n     -Quit-")
         #take user input
         self.input = input()
 
@@ -23,18 +25,25 @@ class NumberGuess:
             self.main_game(self.attempt_num, self.min,self.max)
         elif self.input.lower() in option_lst:
             self.options()
+        elif self.input.lower() in records_lst:
+            self.records()
+        elif self.input.lower() in help_lst:
+            self.help()
 
             
 
 
     def main_game(self, attempts_allowed, min,max):
-        #game is done might make a few additions later
+        #setting number up
+        self.number = random.randint(self.min,self.max)
 
         #setting up vars and conditions
         exit_lst = ["stop", "exit", "quit","return"]
         attempt_no = 0
         guess = 0
         number = self.number
+        game = []
+        #list to add to dictionary when run is over
 
         print("\n NOTE: type stop, quit, or exit to end game early and go back to menu")
         print("\n- - - - - - - - - - -Game Start- - - - - - - - - - -\n")
@@ -53,8 +62,10 @@ class NumberGuess:
                     if type(guess) == int and guess <= max  and guess >= min:
                         attempt_no += 1 
                         if guess < number:
+                            game.append(f"{guess} too low")
                             print(f"Too low, guess again! \n attempts {attempt_no}")
                         elif guess > number :
+                            game.append(f"{guess} too high")
                             print(f"Too high, guess again! \n attempts {attempt_no}")
                 except ValueError:
                     #if not integer ^
@@ -63,12 +74,20 @@ class NumberGuess:
                 break
             
         if str(guess).lower() in exit_lst:
+            game.append("exited")
+            self.record.append(game)
             return print("exiting...\n"), self.open_menu()
-            #return based on exit ^
+        
+        #return based on exit ^
         elif guess != number:
+            game.append("lost")
+            self.record.append(game)
             return print("you ran out of attempts better luck next time :( \n"),self.open_menu()
         #return based on loss ^
         else:
+            game.append(f"{guess} correct")
+            game.append(f"won in {attempt_no} attempts")
+            self.record.append(game)
             return print(f"{guess} was the number, you got it in {attempt_no} attempts :)\n"),self.open_menu()
         #return based on win ^
     
@@ -82,10 +101,9 @@ class NumberGuess:
         attempt_lst = ["number of attempts", "attempts", "attempt"]
         exit_lst = ["stop", "exit", "quit","return"]
         preset_lst = ["preset","preset difficulties","difficulty","difficulties"]
+
+        
         # lists for all option choices to make sure a user can get where they need even without direct input
-
-
-
         if choice.lower() in min_lst:
             print("what do you want new min to be?\n")
             choice = input()
@@ -141,7 +159,7 @@ class NumberGuess:
             imposible_lst = ["impossible","5","max"]
             #options for selecting difficulty
 
-            print("difficulty choices \n   1.easy-(1-10) 5 attempts \n   2.medium-(1-100) 10 attempts \n   3.hard(1-1000) 20  attempts \n   4.very hard(1-2000) 20 attempts \n 5.impossible(1-5000) 20 attempts")
+            print("difficulty choices \n   1.easy-(1-10) 5 attempts \n   2.medium-(1-100) 10 attempts \n   3.hard(1-1000) 20  attempts \n   4.very hard(1-2000) 20 attempts \n   5.impossible(1-5000) 20 attempts")
             choice = input()
             if choice.lower() in easy_lst:
                 self.attempt_num =5
@@ -180,6 +198,35 @@ class NumberGuess:
         else:
             return print("please select an option, use help in main menu if you are struggling with names\n"), self.options()
             #edge case for if non option input
+    def records(self):
+        print("hi")
+        exit_lst = ["stop", "exit", "quit","return"]
+        print("here is a record of all of your games!\n")
+        for element in self.record:
+            print(f"{element}\n")
+        prompt = input("type exit when ready to got to main menu\n")
+        if prompt in exit_lst:
+            return print("exiting...\n"), self.open_menu()
+        else:
+            return self.records()
+    def help(self):
+        exit_lst = ["stop", "exit", "quit","return"]
+        print("""welcome to the help page! \n in this game you have to determine a randomly picked number, 
+              your guess will be show to be higher or lower than the number from there its up to you to try and find the number!""")
+        print("here is a list of acceptable commands for each option")
+        print("""guesses-must be an integer within the given range \nexit-exit, quit, return, stop 
+play game-play, start, go, begin \nsettings-options, option, settings, setting \nrecords-record, records, history 
+help-help, helpy, helper, helps \nmin-min,minimum \nmax-max,maximum \nattempt-number of attempts, attempts, attempt
+difficulty presets-preset, preset difficulties, difficulty, difficulties \neasy-easy, easier, kinda easy, 1 
+medium-medium, mid, middle, 2 \nhard-hard, diffcult, 3 \nvery hard-very hard, veryhard, super hard, superhard, 4 
+impossible-impossible, max, 5""")
+        answer = input("type exit command in to go back to main menu:\n")
+        if answer in exit_lst:
+            return print("exiting..."), self.open_menu()
+        else:
+            return print("exit command should be used to leave"), self.help()
+
+
 
             
 
